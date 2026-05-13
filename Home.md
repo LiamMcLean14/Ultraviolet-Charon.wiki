@@ -49,8 +49,7 @@ The raw data (the camera feed and ultrasonic time between sound wave emitting an
 
 
 ## Zephyr RTOS Advanced Libraries / Advanced Kernel Features
-~~I don't even know what an 'advanced' library is, how am I supposed to know what we're gonna use?~~ \
-Maybe there's drivers for the peripherals. If so they might count as advanced libraries
+There is the potential for bluetooth and networking's drivers for the peripherals. The exact libraries are unknown but will involve a more complex connection method between the development board and these peripherals, rather than the simplistic listen and broadcast implementations from previous tasks.
 
 ## Team Member Roles
 This section will describe the roles of each team member developing the project and justify the team member's involvement. (I'm not sure what exactly 'justifying involvement' means. Maybe it's meant to be why the section(s) we worked on is necessary)

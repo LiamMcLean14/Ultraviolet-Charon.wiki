@@ -1,4 +1,4 @@
-# Finger Movement Controlled Game
+# Finger Movement Controlled Rhythm Game
 Short team name: Ultraviolet-Charon \
 Team Members:
 - Ethan Dawson (47444908)

@@ -23,9 +23,14 @@ We will determine the success of the project by the following metrics:
 I think this section should also talk about the sensor integration and the wireless network communication / IOT protocols / Web dashboard. If it doesn't flow well put this stuff in its own section
 ### Hardware
 Block diagram of the system
+<img width="444" height="350" alt="XIAO_BLE(1)" src="https://github.com/user-attachments/assets/2843d425-ef3d-4051-8f38-68c95a714be5" />
 
 ### Software
 Top-level flow-chart of software implementation
+
+<p>
+<img width="603" height="601" alt="image" src="https://github.com/user-attachments/assets/012cb833-18a6-4cea-adfe-620f86792b57" />
+</p>
 
 I don't think this stuff should be in this section but here's some useful resources for the project:
 - Datasets: There's a bunch of different ones, just find them if we need one

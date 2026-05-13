@@ -37,7 +37,7 @@ I don't think this stuff should be in this section but here's some useful resour
 ## Algorithms
 This project will include data fusion using a Kalman filter to handle inaccuracy or variance in the results from the ultrasonic sensor. Since the ultrasonic sensor will only measure the scalar distance from the player, only a 1-Dimensional Kalman filter will be required. The settings for the Kalman filter (e.g. how much to prioritise the model vs measured results) will depend on the accuracy of readings from the ultrasound sensor. We will experimentally test the device with various Kalman filter settings to find optimal results for the project. Since a rhythm game will require time-sensitive inputs, we will likely prioritise speed of results over precision. The game's design will need to account for this imprecision, for example by using ranges of distances as input rather than precise distances.
 
-Also mention machine learning approaches if we use ML
+To analyze the number of finger the player is holding up a neural network will be used to detect the presence of fingers in an image. This will be done by training a model on images of hands holding up different numbers of finger found online. The training data will be taken from databases of hand images collected for this purpose. When this model is accurate enough it will then be used to determine images that come form the esp32 camera. 
 
 ## DIKW Pyramid
 <img width="960" height="540" alt="CSSE4011 Project DIKW Diagram" src="https://github.com/user-attachments/assets/c26e4b69-0a60-4c23-bd8a-25e50e01858e" />
@@ -59,7 +59,7 @@ This section will describe the roles of each team member developing the project 
 ### Ethan Dawson
 Ethan section here
 ### Liam McLean
-Liam section here
+I will be working on everything to do with finger detection. This will start with connecting the camera and receiving images on a laptop. The images received will then be analyzed using machine learning techniques to determine the number of fingers present in the image. This will be then be passed to the game to determine the players input.
 ### Matthew Moore
 I will work on the ultrasonic sensor, Kalman filter, and the actual game. The ultrasonic sensor will involve creating a driver for the HC-SR04 of functions needed for detecting the distance using the formula:\
 distance = (recv_time - emit_time) * 0.5 * speed_of_sound \

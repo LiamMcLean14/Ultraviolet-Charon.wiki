@@ -8,7 +8,7 @@ Team Members:
 ## Project Overview
 This project will be a game controlled by finger movements and distance.
 The player will be recorded using a camera (Maybe specify which), which will be used to determine how many fingers they are holding up.
-The player's distance from the camera will also be determined using ultrasound (I think).
+The player's distance from the camera will also be determined using ultrasonic.
 During the game, speakers will play music... (Explain how the music will be used). 
 The game will have different levels featuring different music tracks.
 The levels will be selected through a python program (Probably give me info here)
@@ -66,10 +66,13 @@ Ethan section here
 ### Liam McLean
 Liam section here
 ### Matthew Moore
-Matthew section here
+I will work on the ultrasonic sensor, Kalman filter, and the actual game. The ultrasonic sensor will involve creating a driver for the HC-SR04 of functions needed for detecting the distance using the formula:\
+distance = (recv_time - emit_time) * 0.5 * speed_of_sound \
+The functions defined in this sensor driver will be used with the 1-D Kalman filter to track the player's position. After I have created the Kalman filter I will develop the backend for the game using python. This will involve all of the game mechanics, and controls. For controls, I will call from my Kalman filter code and functions created by my teammates to get the player's current inputs, and translate them into game controls to affect the game state. The state of the game will be output for the web view to display.
 
 ## Equipment Required
 - Camera (List exact type)
+- Ultrasonic sensor
 - Speakers (List exact type)
 - Xiao seeed thing
 - Laptop

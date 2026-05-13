@@ -40,7 +40,7 @@ I don't think this stuff should be in this section but here's some useful resour
 - Kalman filter is also mentioned in week 5 lecture, though I'm sure you guys already know that.
 
 ## Algorithms
-Due to the possible inaccuracy of measurements of the distance from the player to the camera, a 1-D Kalman filter will be used to more accurately approximate the distance.
+This project will include data fusion using a Kalman filter to handle inaccuracy or variance in the results from the ultrasonic sensor. Since the ultrasonic sensor will only measure the scalar distance from the player, only a 1-Dimensional Kalman filter will be required. The settings for the Kalman filter (e.g. how much to prioritise the model vs measured results) will depend on the accuracy of readings from the ultrasound sensor. We will experimentally test the device with various Kalman filter settings to find optimal results for the project. Since a rhythm game will require time-sensitive inputs, we will likely prioritise speed of results over precision. The game's design will need to account for this imprecision, for example by using ranges of distances as input rather than precise distances.
 
 Also mention machine learning approaches if we use ML
 

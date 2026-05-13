@@ -46,9 +46,7 @@ To analyze the number of finger the player is holding up a neural network will b
 The raw data (the camera feed and ultrasonic time between sound wave emitting and receiving) will be used to estimate the player's distance from the ultrasonic ranger and identify the position of the player's fingers. This information will be used to update the Kalman filter model, and determine which of the player's fingers are being held up. These values will then be used as the inputs to control the game.
 
 ## Project Management
-We need to allocate tasks between us and plan out a timeline to get stuff done by \
-I think they also want a gantt chart of the timeline. Or some other way of visualising it.
-The milestone criteria doesn't even mention this so we probably don't have to go too in-depth on it.
+
 
 ## Zephyr RTOS Advanced Libraries / Advanced Kernel Features
 ~~I don't even know what an 'advanced' library is, how am I supposed to know what we're gonna use?~~ \

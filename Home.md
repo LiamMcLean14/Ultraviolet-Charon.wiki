@@ -45,13 +45,10 @@ This project will include data fusion using a Kalman filter to handle inaccuracy
 Also mention machine learning approaches if we use ML
 
 ## DIKW Pyramid
-Something like
-- Data: Raw camera feed, Ultrasound values
-- Information: Estimated Distance measurement from camera, position of fingers in camera feed
-- Knowledge: Number of fingers being currently held up, Updated Kalman filter model of camera distance
-- Wisdom: Actions controlling the game
+<img width="960" height="540" alt="CSSE4011 Project DIKW Diagram" src="https://github.com/user-attachments/assets/c26e4b69-0a60-4c23-bd8a-25e50e01858e" />
 
-Needs to be in an actual diagram though
+
+The raw data (the camera feed and ultrasonic time between sound wave emitting and receiving) will be used to estimate the player's distance from the ultrasonic ranger and identify the position of the player's fingers. This information will be used to update the Kalman filter model, and determine which of the player's fingers are being held up. These values will then be used as the inputs to control the game.
 
 ## Project Management
 We need to allocate tasks between us and plan out a timeline to get stuff done by \

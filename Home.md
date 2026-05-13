@@ -6,14 +6,8 @@ Team Members:
 - Matthew Moore (48022152)
 
 ## Project Overview
-This project will be a game controlled by finger movements and distance.
-The player will be recorded using a camera (Maybe specify which), which will be used to determine how many fingers they are holding up.
-The player's distance from the camera will also be determined using ultrasonic.
-During the game, speakers will play music... (Explain how the music will be used). 
-The game will have different levels featuring different music tracks.
-The levels will be selected through a python program (Probably give me info here)
-During the game, the camera feed will be displayed to a computer web dashboard.
-This web dashboard will also display the player's high scores.
+This project will be a rhythm game controlled by finger movements and distance. The player will be recorded using a camera, which will be used to determine which fingers they are holding up. An ultrasonic ranger will be used to determine the distance from the controller to the player. This camera feed and the disance between controller and player will be used as the inputs for the game.
+During the game, a speaker will play music. This music will depend on the level, with different levels featuring different music tracks. Each music note in a track will be associated with one or more fingers that the player needs to hold up. When the music note is played, the player will need to move their hand, with the correct fingers held up, closer to the ultrasonic ranger. This will be how the player 'plays' a note. Playing the correct notes will increase the player's score, and playing incorrect or no notes will decrease it (or just not increase it). A web dashboard will display incoming notes to inform the player what they need to play. This web dashboard will also display high scores, as well as the camera feed being used to determine their finger positions.
 
 ### Key Performance indicators
 We will determine the success of the project by the following metrics:

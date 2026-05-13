@@ -55,7 +55,7 @@ Maybe there's drivers for the peripherals. If so they might count as advanced li
 ## Team Member Roles
 This section will describe the roles of each team member developing the project and justify the team member's involvement. (I'm not sure what exactly 'justifying involvement' means. Maybe it's meant to be why the section(s) we worked on is necessary)
 ### Ethan Dawson
-Ethan section here
+I will be working primarily on data transfer, working between the speaker, serial connections between devices and the web dashboard. This will involve developing a robust multi threaded system on the xiao development board and a reliable method to send and receive between devices. After this is complete, I will be assisting my other team mates with their tasks. 
 ### Liam McLean
 I will be working on everything to do with finger detection. This will start with connecting the camera and receiving images on a laptop. The images received will then be analyzed using machine learning techniques to determine the number of fingers present in the image. This will be then be passed to the game to determine the players input.
 ### Matthew Moore
@@ -64,8 +64,7 @@ distance = (recv_time - emit_time) * 0.5 * speed_of_sound \
 The functions defined in this sensor driver will be used with the 1-D Kalman filter to track the player's position. After I have created the Kalman filter I will develop the backend for the game using python. This will involve all of the game mechanics, and controls. For controls, I will call from my Kalman filter code and functions created by my teammates to get the player's current inputs, and translate them into game controls to affect the game state. The state of the game will be output for the web view to display.
 
 ## Equipment Required
-- Camera (List exact type)
-- Ultrasonic sensor
-- Speakers (List exact type)
-- Xiao seeed thing
-- Laptop
+ESP32-CAM Development Board
+M5 stack speaker (I2S)
+XIAO nRF52840 Sense
+Laptop / PC

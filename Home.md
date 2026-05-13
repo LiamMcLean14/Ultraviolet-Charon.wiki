@@ -64,7 +64,7 @@ distance = (recv_time - emit_time) * 0.5 * speed_of_sound \
 The functions defined in this sensor driver will be used with the 1-D Kalman filter to track the player's position. After I have created the Kalman filter I will develop the backend for the game using python. This will involve all of the game mechanics, and controls. For controls, I will call from my Kalman filter code and functions created by my teammates to get the player's current inputs, and translate them into game controls to affect the game state. The state of the game will be output for the web view to display.
 
 ## Equipment Required
-ESP32-CAM Development Board
-M5 stack speaker (I2S)
-XIAO nRF52840 Sense
+ESP32-CAM Development Board \
+M5 stack speaker (I2S) \
+XIAO nRF52840 Sense \
 Laptop / PC

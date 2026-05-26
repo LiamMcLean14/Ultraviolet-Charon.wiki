@@ -63,7 +63,7 @@ This section will describe the roles of each team member developing the project 
 ### Ethan Dawson
 I will be working primarily on data transfer, working between the speaker, serial connections between devices and the web dashboard. This will involve developing a robust multi threaded system on the xiao development board and a reliable method to send and receive between devices. After this is complete, I will be assisting my other team mates with their tasks. 
 ### Liam McLean
-I will be working on everything to do with finger detection. This will start with connecting the camera and receiving images on a laptop. The images received will then be analyzed using machine learning techniques to determine the number of fingers present in the image. This will be then be passed to the game to determine the players input.
+Programmed the ESP-32 Camera to act as a web-server that constantly takes image snapshots. Programmed the PC to make http requests constantly to the ESP-32 Camera server to get the images. Uses a ML library with inbuilt finger detection to detect which finger are up in an image. Added support for the game to get img and finger data as well as ultrasonic data and process them to be used as player inputs and displayed on the game.
 ### Matthew Moore
 I will work on the ultrasonic sensor, Kalman filter, and the actual game. The ultrasonic sensor will involve creating a driver for the HC-SR04 of functions needed for detecting the distance using the formula:\
 distance = (recv_time - emit_time) * 0.5 * speed_of_sound \

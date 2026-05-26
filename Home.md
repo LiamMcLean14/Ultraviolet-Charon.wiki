@@ -6,24 +6,26 @@ Team Members:
 - Matthew Moore (48022152)
 
 ## Project Overview
-This project will be a rhythm game controlled by finger movements and distance. The player will be recorded using a camera, which will be used to determine which fingers they are holding up. An ultrasonic ranger will be used to determine the distance from the controller to the player. This camera feed and the disance between controller and player will be used as the inputs for the game.
-During the game, a speaker will play music. This music will depend on the level, with different levels featuring different music tracks. Each music note in a track will be associated with one or more fingers that the player needs to hold up. When the music note is played, the player will need to move their hand, with the correct fingers held up, closer to the ultrasonic ranger. This will be how the player 'plays' a note. Playing the correct notes will increase the player's score, and playing incorrect or no notes will decrease it (or just not increase it). A web dashboard will display incoming notes to inform the player what they need to play. This web dashboard will also display high scores, as well as the camera feed being used to determine their finger positions.
+This project is a rhythm game controlled by finger movements and distance. The player is recorded using an ESP32-CAM camera, which is used to determine which fingers they are currently holding up using Machine Learning techniques. An HC-SR04 ultrasonic ranger will be used to determine the distance from the controller to the player's hand. This camera feed and the disance between controller and player are used as the inputs for the game.
+During the game, a bluetooth speaker will play music. This music depends on the level, with different levels featuring different music tracks. Each music note in a track will be associated with one or more fingers that the player needs to hold up. When the music note is played, the player will need to move their hand, with the correct fingers held up, across a distance threshold measured by the ultrasonic ranger. This is how the player 'plays' a note. Playing the correct notes will increase the player's score and combo multiplier, while playing incorrect or no notes will reset the multiplier. Incoming notes, as well as camera feed, and a display of the ultrasonic values compared to the distance threshold are all displayed using a pygame window. A web dashboard will display high scores for each level so players can compete and compare their scores.
 
 ### Key Performance indicators
 We will determine the success of the project by the following metrics:
 1. Finger detection system can correctly identify the number of fingers held up at least 90% of the time
 2. The position detection system can correctly determine distance within +/- 5cm at least 90% of the time
 3. The speaker system can properly play music notes in the right order and timing
-4. The web dashboard properly displays incoming notes
-5. The web dashboard can display the camera feed with limited delay
+4. The game display properly displays incoming notes
+5. The game display can display the camera feed with limited delay
 6. The system properly tracks high scores and displays them on the web dashboard.
 
+After completing the project, we have found that it meets most of the KPIs. The ML techniques used to identify the fingers held up in an image are quite reliable, however it is somewhat limited by the rate the camera can transmit data by, creating some lag. The position detection is surprisingly very accurate and has minimal lag, able to update in near real time. The speaker system can play compressed .wav files, removing the need to manually program songs, though the audio is very crunched. The game display and camera feed properly display, but the camera feed is again limited by the camera's data transfer rate, so there can be significant delay. The system successfully displays high scores for each song on the dashboard
 
 ## System Architecture
-I think this section should also talk about the sensor integration and the wireless network communication / IOT protocols / Web dashboard. If it doesn't flow well put this stuff in its own section
 ### Hardware
 Block diagram of the system
-<img width="444" height="350" alt="XIAO_BLE(1)" src="https://github.com/user-attachments/assets/2843d425-ef3d-4051-8f38-68c95a714be5" />
+
+<img width="701" height="479" alt="BlockDiagramV2" src="https://github.com/user-attachments/assets/0e7380a2-aab3-412d-a40e-e3a601037311" />
+
 
 ### Software
 Top-level flow-chart of software implementation
@@ -56,7 +58,7 @@ The raw data (the camera feed and ultrasonic time between sound wave emitting an
 ## Zephyr RTOS Advanced Libraries / Advanced Kernel Features
 There is the potential for bluetooth and networking's drivers for the peripherals. The exact libraries are unknown but will involve a more complex connection method between the development board and these peripherals, rather than the simplistic listen and broadcast implementations from previous tasks.
 
-## Team Member Roles
+## Planned Team Member Roles
 This section will describe the roles of each team member developing the project and justify the team member's involvement. (I'm not sure what exactly 'justifying involvement' means. Maybe it's meant to be why the section(s) we worked on is necessary)
 ### Ethan Dawson
 I will be working primarily on data transfer, working between the speaker, serial connections between devices and the web dashboard. This will involve developing a robust multi threaded system on the xiao development board and a reliable method to send and receive between devices. After this is complete, I will be assisting my other team mates with their tasks. 
@@ -67,8 +69,14 @@ I will work on the ultrasonic sensor, Kalman filter, and the actual game. The ul
 distance = (recv_time - emit_time) * 0.5 * speed_of_sound \
 The functions defined in this sensor driver will be used with the 1-D Kalman filter to track the player's position. After I have created the Kalman filter I will develop the backend for the game using python. This will involve all of the game mechanics, and controls. For controls, I will call from my Kalman filter code and functions created by my teammates to get the player's current inputs, and translate them into game controls to affect the game state. The state of the game will be output for the web view to display.
 
+## Changes to original plans
+- Using wav files instead of programming individual music notes
+- Several Networking changes
+- Web dashboard is localhosted, and camera view/in-game display was changed to use a pygame window rather than the web dashboard
+
 ## Equipment Required
 ESP32-CAM Development Board \
+HC-SR04 Ultrasonic Ranger \
 M5 stack speaker (I2S) \
 XIAO nRF52840 Sense \
 Laptop / PC

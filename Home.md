@@ -34,13 +34,6 @@ Top-level flow-chart of software implementation
 <img width="603" height="601" alt="image" src="https://github.com/user-attachments/assets/012cb833-18a6-4cea-adfe-620f86792b57" />
 </p>
 
-I don't think this stuff should be in this section but here's some useful resources for the project:
-- Datasets: There's a bunch of different ones, just find them if we need one
-- Medium Article: https://medium.com/@armanlaliwala/building-a-real-time-finger-counting-system-with-opencv-mediapipe-c9f59d4b739d
-- Another article I found. This one has a bunch of code: https://medium.com/@iamramzan/finger-counter-using-opencv-and-mediapipe-a142e7faeae4
-- Ultrasound is mentioned about slide 30 of the week 5 lecture. They don't really talk about it much though. We'd need to make sure we have equipment that can actually do it, otherwise we might need to use RSSI or something.
-- Kalman filter is also mentioned in week 5 lecture, though I'm sure you guys already know that.
-
 ## Algorithms
 This project will include data fusion using a Kalman filter to handle inaccuracy or variance in the results from the ultrasonic sensor. Since the ultrasonic sensor will only measure the scalar distance from the player, only a 1-Dimensional Kalman filter will be required. The settings for the Kalman filter (e.g. how much to prioritise the model vs measured results) will depend on the accuracy of readings from the ultrasound sensor. We will experimentally test the device with various Kalman filter settings to find optimal results for the project. Since a rhythm game will require time-sensitive inputs, we will likely prioritise speed of results over precision. The game's design will need to account for this imprecision, for example by using ranges of distances as input rather than precise distances.
 
@@ -52,14 +45,15 @@ To analyze the number of finger the player is holding up a neural network will b
 
 The raw data (the camera feed and ultrasonic time between sound wave emitting and receiving) will be used to estimate the player's distance from the ultrasonic ranger and identify the position of the player's fingers. This information will be used to update the Kalman filter model, and determine which of the player's fingers are being held up. These values will then be used as the inputs to control the game.
 
-## Project Management
-<img width="1046" height="887" alt="GanttChartImage" src="https://github.com/user-attachments/assets/4d115451-4742-4877-aad7-757afcac1212" />
-
 ## Zephyr RTOS Advanced Libraries / Advanced Kernel Features
 There is the potential for bluetooth and networking's drivers for the peripherals. The exact libraries are unknown but will involve a more complex connection method between the development board and these peripherals, rather than the simplistic listen and broadcast implementations from previous tasks.
 
+## Project Management
+This Gantt chart shows our original project timeline plan, which we mostly followed to complete the project.
+<img width="1046" height="887" alt="GanttChartImage" src="https://github.com/user-attachments/assets/4d115451-4742-4877-aad7-757afcac1212" />
+
 ## Planned Team Member Roles
-This section will describe the roles of each team member developing the project and justify the team member's involvement. (I'm not sure what exactly 'justifying involvement' means. Maybe it's meant to be why the section(s) we worked on is necessary)
+This section describes the original plans for the roles of each team member developing the project
 ### Ethan Dawson
 I will be working primarily on data transfer, working between the speaker, serial connections between devices and the web dashboard. This will involve developing a robust multi threaded system on the xiao development board and a reliable method to send and receive between devices. After this is complete, I will be assisting my other team mates with their tasks. 
 ### Liam McLean
@@ -70,9 +64,10 @@ distance = (recv_time - emit_time) * 0.5 * speed_of_sound \
 The functions defined in this sensor driver will be used with the 1-D Kalman filter to track the player's position. After I have created the Kalman filter I will develop the backend for the game using python. This will involve all of the game mechanics, and controls. For controls, I will call from my Kalman filter code and functions created by my teammates to get the player's current inputs, and translate them into game controls to affect the game state. The state of the game will be output for the web view to display.
 
 ## Changes to original plans
-- Using wav files instead of programming individual music notes
-- Several Networking changes
-- Web dashboard is localhosted, and camera view/in-game display was changed to use a pygame window rather than the web dashboard
+We made several changes to the original plans as we learnt more about the software:
+- Rather than programming individual music notes for each song, we designed a way for the speaker to play wav files, albiet at a low quality. This made it much easier to create levels.
+- We changed many of the network connections that we originally planned to connect the systems.
+- The function of the web dashboard was greatly changed. Originally is was online, and displayed the game state and camera view. However, we found it was easier to implement the camera view and in-game display using a pygame window. As such, the web dashboard was changed to use localhost, and only store high scores.
 
 ## Equipment Required
 ESP32-CAM Development Board \
@@ -80,3 +75,11 @@ HC-SR04 Ultrasonic Ranger \
 M5 stack speaker (I2S) \
 XIAO nRF52840 Sense \
 Laptop / PC
+
+
+## Sources and potential sources
+- Datasets: There's a bunch of different ones, just find them if we need one
+- Medium Article: https://medium.com/@armanlaliwala/building-a-real-time-finger-counting-system-with-opencv-mediapipe-c9f59d4b739d
+- Another article I found. This one has a bunch of code: https://medium.com/@iamramzan/finger-counter-using-opencv-and-mediapipe-a142e7faeae4
+- Ultrasound is mentioned about slide 30 of the week 5 lecture, though there isn't too much detail. 
+- Kalman filter is also mentioned in week 5 lecture

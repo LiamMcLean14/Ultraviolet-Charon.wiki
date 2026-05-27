@@ -29,6 +29,7 @@ Block diagram of the system
 
 ### Software
 Top-level flow-chart of software implementation
+This may be outdated, as we changed many of the network connections
 
 <p>
 <img width="603" height="601" alt="image" src="https://github.com/user-attachments/assets/012cb833-18a6-4cea-adfe-620f86792b57" />
